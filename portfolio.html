@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aravindan Singaram | Cinematic Portfolio</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap');
+
+  /* Reset */
+  *, *::before, *::after {
+    margin: 0; padding: 0; box-sizing: border-box;
+  }
+
+  body {
+    background: #0a0f18;
+    color: #00f0ff;
+    font-family: 'Orbitron', monospace, monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  header {
+    text-align: center;
+    padding: 6rem 2rem 3rem;
+    background: linear-gradient(135deg, #001f2f, #0a0f18);
+    border-bottom: 3px solid #00f0ff;
+    box-shadow: 0 0 30px #00f0ff88 inset;
+  }
+
+  header h1 {
+    font-size: 4rem;
+    letter-spacing: 12px;
+    text-shadow:
+      0 0 15px #00f0ffcc,
+      0 0 30px #00c0ccbb;
+    animation: neonPulse 3s ease-in-out infinite;
+  }
+
+  header p {
+    font-size: 1.4rem;
+    margin-top: 0.8rem;
+    color: #66e9ffcc;
+  }
+
+  @keyframes neonPulse {
+    0%, 100% {
+      text-shadow:
+        0 0 15px #00f0ffcc,
+        0 0 30px #00c0ccbb;
+    }
+    50% {
+      text-shadow:
+        0 0 30px #00f0ffff,
+        0 0 50px #00c0ffff;
+    }
+  }
+
+  nav {
+    background: #002233;
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    padding: 1.3rem 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid #00f0ff;
+  }
+
+  nav a {
+    color: #00f0ff;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 1.2rem;
+    position: relative;
+    transition: color 0.3s ease;
+  }
+
+  nav a::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: #00f0ff;
+    transition: width 0.3s ease;
+    border-radius: 2px;
+  }
+
+  nav a:hover,
+  nav a:focus {
+    color: #77ffff;
+  }
+
+  nav a:hover::after,
+  nav a:focus::after {
+    width: 100%;
+  }
+
+  main {
+    max-width: 900px;
+    margin: 3rem auto 5rem;
+    padding: 0 1.2rem;
+  }
+
+  section {
+    background: #001a2d;
+    padding: 2rem 3rem;
+    border-radius: 16px;
+    box-shadow:
+      0 0 30px #00f0ff77,
+      inset 0 0 10px #004466cc;
+    margin-bottom: 4rem;
+    opacity: 0;
+    transform: translateY(40px);
+    animation: fadeSlideUp 0.8s forwards ease-out;
+  }
+
+  section:nth-of-type(1) { animation-delay: 0.2s; }
+  section:nth-of-type(2) { animation-delay: 0.5s; }
+  section:nth-of-type(3) { animation-delay: 0.8s; }
+  section:nth-of-type(4) { animation-delay: 1.1s; }
+
+  @keyframes fadeSlideUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  h2 {
+    font-size: 2.8rem;
+    color: #00f0ff;
+    margin-bottom: 1.5rem;
+    border-bottom: 3px solid #00ccff;
+    padding-bottom: 0.3rem;
+    letter-spacing: 3px;
+    text-shadow: 0 0 8px #00aacc;
+  }
+
+  /* Skill Cards */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+  }
+
+  .skill-card {
+    background: #00334d;
+    border-radius: 14px;
+    padding: 1.8rem 2rem;
+    box-shadow:
+      0 0 20px #00f0ff88 inset;
+    cursor: default;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-card:hover {
+    transform: scale(1.05);
+    box-shadow:
+      0 0 40px #00ffffaa,
+      inset 0 0 25px #00e0ffcc;
+  }
+
+  .skill-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #aaffff;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 10px #00d4ffcc;
+  }
+
+  /* Progress bar */
+  .progress-bar {
+    width: 100%;
+    height: 14px;
+    background: #004d73;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: inset 0 0 6px #0077aa;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #00f0ff, #0099cc);
+    border-radius: 12px 0 0 12px;
+    box-shadow: 0 0 14px #00cfffcc;
+    animation-fill-mode: forwards;
+  }
+
+  /* Animate progress fill on load */
+  .skill-card[data-percent="90"] .progress-fill {
+    animation: fillWidth 1.5s ease forwards;
+    animation-delay: 0.4s;
+    width: 90%;
+  }
+  .skill-card[data-percent="85"] .progress-fill {
+    animation: fillWidth 1.5s ease forwards;
+    animation-delay: 0.6s;
+    width: 85%;
+  }
+  .skill-card[data-percent="80"] .progress-fill {
+    animation: fillWidth 1.5s ease forwards;
+    animation-delay: 0.8s;
+    width: 80%;
+  }
+  .skill-card[data-percent="75"] .progress-fill {
+    animation: fillWidth 1.5s ease forwards;
+    animation-delay: 1s;
+    width: 75%;
+  }
+  .skill-card[data-percent="70"] .progress-fill {
+    animation: fillWidth 1.5s ease forwards;
+    animation-delay: 1.2s;
+    width: 70%;
+  }
+
+  @keyframes fillWidth {
+    from { width: 0; }
+    to { width: var(--width); }
+  }
+
+  .progress-text {
+    text-align: right;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #99ffffcc;
+    margin-top: 0.4rem;
+    text-shadow: 0 0 6px #00cfffaa;
+  }
+
+  /* Other sections styles */
+  ul {
+    list-style-type: disc;
+    padding-left: 1.6rem;
+    font-size: 1.1rem;
+    color: #8ef9ffcc;
+  }
+
+  ul li {
+    margin-bottom: 1rem;
+  }
+
+  /* Cards for projects and internships */
+  .card {
+    background: #004d73;
+    padding: 1.5rem 2rem;
+    margin-bottom: 2rem;
+    border-radius: 14px;
+    box-shadow:
+      0 0 30px #00cfffaa;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: default;
+  }
+
+  .card:hover {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 0 50px #00ffffcc;
+  }
+
+  .card .title {
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: #b3ffff;
+    margin-bottom: 0.4rem;
+    text-shadow: 0 0 10px #00eaffcc;
+  }
+
+  .card .desc {
+    font-size: 1rem;
+    color: #a3faffcc;
+  }
+
+  /* Responsive */
+  @media (max-width: 720px) {
+    main {
+      margin: 2rem auto 3rem;
+    }
+
+    .skills-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ARAVINDAN SINGARAM</h1>
+  <p>B.Tech IT | NPR College of Engineering & Technology</p>
+</header>
+
+<nav>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Projects</a>
+  <a href="#internships">Internships</a>
+  <a href="#case-studies">Case Studies</a>
+</nav>
+
+<main>
+  <section id="skills">
+    <h2>Technical Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-card" data-percent="90" style="--width:90%">
+        <div class="skill-title">Python</div>
+        <div class="progress-bar">
+          <div class="progress-fill"></div>
+        </div>
+        <div class="progress-text">90%</div>
+      </div>
+
+      <div class="skill-card" data-percent="85" style="--width:85%">
+        <div class="skill-title">HTML & CSS</div>
+        <div class="progress-bar">
+          <div class="progress-fill"></div>
+        </div>
+        <div class="progress-text">85%</div>
+      </div>
+
+      <div class="skill-card" data-percent="80" style="--width:80%">
+        <div class="skill-title">Pandas & Matplotlib</div>
+        <div class="progress-bar">
+          <div class="progress-fill"></div>
+        </div>
+        <div class="progress-text">80%</div>
+      </div>
+
+      <div class="skill-card" data-percent="75" style="--width:75%">
+        <div class="skill-title">C Programming</div>
+        <div class="progress-bar">
+          <div class="progress-fill"></div>
+        </div>
+        <div class="progress-text">75%</div>
+      </div>
+
+      <div class="skill-card" data-percent="70" style="--width:70%">
+        <div class="skill-title">JavaScript (Basics)</div>
+        <div class="progress-bar">
+          <div class="progress-fill"></div>
+        </div>
+        <div class="progress-text">70%</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="card">
+      <div class="title">Personal Portfolio Website</div>
+      <div class="desc">Created a responsive portfolio website using HTML, CSS, and JavaScript with animated components and dark theme.</div>
+    </div>
+    <div class="card">
+      <div class="title">Data Analysis with Python</div>
+      <div class="desc">Used Pandas and Matplotlib to analyze and visualize data trends from a dataset, generating insights.</div>
+    </div>
+    <div class="card">
+      <div class="title">Simple Chatbot</div>
+      <div class="desc">Built a basic chatbot using Python to handle simple queries and provide responses.</div>
+    </div>
+  </section>
+
+  <section id="internships">
+    <h2>Internships</h2>
+    <div class="card">
+      <div class="title">Web Development Intern</div>
+      <div class="desc">Worked on frontend components using React and improved UI design of internal tools.</div>
+    </div>
+    <div class="card">
+      <div class="title">Data Science Intern</div>
+      <div class="desc">Assisted in data cleaning and visualization for a market research project using Python libraries.</div>
+    </div>
+  </section>
+
+  <section id="case-studies">
+    <h2>Case Studies</h2>
+    <ul>
+      <li><strong>Website Redesign:</strong> Improved the user experience of a local business website, leading to a 25% increase in user engagement.</li>
+      <li><strong>Data-Driven Marketing:</strong> Analyzed customer data to optimize marketing campaigns, increasing click-through rates by 18%.</li>
+      <li><strong>Automation Script:</strong> Developed Python scripts to automate repetitive data entry tasks, saving 10 hours/week.</li>
+    </ul>
+  </section>
+</main>
+
+</body>
+</html>
